@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nain — Portfolio</title>
+  <meta name="description" content="Nain's personal portfolio — projects, skills and contact." />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#6ee7b7;
+      --glass: rgba(255,255,255,0.04);
+      --radius:16px;
+      --max-width:1100px;
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg), #07101a 120%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:32px 18px;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      font-size:16px;
+    }
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:20px;
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(2,6,23,0.7);
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      margin-bottom:22px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:12px
+    }
+    .logo{
+      width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent), #60a5fa);
+      display:grid;place-items:center;font-weight:700;color:#042018;font-size:18px;box-shadow:0 6px 18px rgba(13,66,52,0.15);
+    }
+    h1.name{font-size:20px;margin:0}
+    .nav{display:flex;gap:10px;align-items:center}
+    .nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:600}
+    .nav a:hover{background:var(--glass);color:var(--accent)}
+
+    main{
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:24px;
+    }
+
+    /* left column (hero, about, projects) */
+    .left{padding:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border-radius:var(--radius); padding:18px; margin-bottom:18px}
+
+    .hero{
+      display:flex;gap:18px;align-items:center
+    }
+    .avatar{
+      width:120px;height:120px;border-radius:18px;background:linear-gradient(135deg,#111827, #0b1220);display:grid;place-items:center;font-size:34px;font-weight:700;color:var(--accent)
+    }
+    .hero h2{margin:0;font-size:28px}
+    .hero p{color:var(--muted);margin-top:8px}
+
+    .about p{color:var(--muted);margin:0}
+
+    .projects-grid{display:grid;gap:12px;margin-top:12px}
+    .project{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.03)}
+    .project h3{margin:0;font-size:16px}
+    .project p{margin:0;color:var(--muted);font-size:14px}
+    .project .links{display:flex;gap:8px;margin-top:8px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,0.04)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent), #60a5fa);color:#042018}
+
+    /* right column (stats, skills, contact) */
+    .right{padding:18px}
+    .stat{display:flex;justify-content:space-between;align-items:center;padding:10px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.02);margin-bottom:12px}
+    .skills{display:flex;flex-wrap:wrap;gap:8px}
+    .chip{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);font-weight:600}
+
+    form.contact{display:flex;flex-direction:column;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:10px;border-radius:8px;color:inherit}
+    input::placeholder,textarea::placeholder{color:var(--muted)}
+    textarea{min-height:120px}
+
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted);font-size:14px}
+
+    /* responsive */
+    @media (max-width:980px){
+      main{grid-template-columns:1fr}
+      .avatar{width:96px;height:96px}
+      .nav{display:none}
+    }
+
+    @media (max-width:520px){
+      body{padding:18px}
+      .wrap{padding:18px}
+      .logo{width:44px;height:44px}
+      h1.name{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="page">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">N</div>
+        <div>
+          <h1 class="name">Nain</h1>
+          <div style="color:var(--muted);font-size:13px">Frontend Developer & Designer</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="left">
+        <div class="card hero">
+          <div class="avatar" id="avatar">N</div>
+          <div>
+            <h2>Hello — I'm <strong>Nain</strong></h2>
+            <p>I'm a frontend developer who loves building clean and accessible web interfaces. I focus on performance, simplicity and delightful micro-interactions.</p>
+            <div style="margin-top:12px;display:flex;gap:10px">
+              <a class="btn primary" id="downloadCV">Download CV</a>
+              <a class="btn" href="#contact">Hire me</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card about" id="about">
+          <h3 style="margin-top:0">About</h3>
+          <p>I'm Nain — I build responsive websites and small web apps. I enjoy turning complex problems into simple, beautiful and intuitive designs. When I'm not coding I like sketching UI ideas and learning new JavaScript techniques.</p>
+        </div>
+
+        <div class="card" id="projects">
+          <h3 style="margin-top:0">Projects</h3>
+          <div class="projects-grid">
+            <article class="project">
+              <h3>Project One — Landing Page</h3>
+              <p>A pixel-perfect landing page with smooth animations and responsive layout.</p>
+              <div class="links">
+                <a class="btn" href="#" onclick="openExample(event,'https://example.com')">Live</a>
+                <a class="btn" href="#" onclick="openExample(event,'https://github.com')">Code</a>
+              </div>
+            </article>
+
+            <article class="project">
+              <h3>Project Two — Todo App</h3>
+              <p>A small SPA built with vanilla JS focusing on performance and accessibility.</p>
+              <div class="links">
+                <a class="btn" href="#" onclick="openExample(event,'https://example.com')">Live</a>
+                <a class="btn" href="#" onclick="openExample(event,'https://github.com')">Code</a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </section>
+
+      <aside class="right">
+        <div class="stat card">
+          <div>
+            <div style="font-weight:800;font-size:18px">Experience</div>
+            <div style="color:var(--muted);font-size:13px">2+ years building web UI</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:900;font-size:20px">2+</div>
+            <div style="color:var(--muted);font-size:12px">yrs</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h4 style="margin:0 0 10px 0">Skills</h4>
+          <div class="skills" id="skills">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">React</span>
+            <span class="chip">Accessible UI</span>
+            <span class="chip">Responsive</span>
+          </div>
+        </div>
+
+        <div class="card" id="contact">
+          <h4 style="margin:0 0 10px 0">Contact</h4>
+          <form class="contact" onsubmit="sendMessage(event)">
+            <input type="text" id="name" placeholder="Your name" required />
+            <input type="email" id="email" placeholder="your@email.com" required />
+            <textarea id="message" placeholder="What would you like to build?" required></textarea>
+            <button type="submit" class="btn primary">Send message</button>
+          </form>
+          <div style="margin-top:10px;color:var(--muted);font-size:13px">Or email me at <a href="mailto:nain@example.com" style="color:var(--accent);text-decoration:none">nain@example.com</a></div>
+        </div>
+
+      </aside>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Nain</div>
+      <div style="color:var(--muted)">Built with ❤️ — HTML • CSS • JS</div>
+    </footer>
+  </div>
+
+  <script>
+    // small interactions
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function openExample(e,url){
+      e.preventDefault();
+      window.open(url,'_blank');
+    }
+
+    // simulate download CV (generates a simple text file)
+    document.getElementById('downloadCV').addEventListener('click', function(){
+      const cv = `Nain - Frontend Developer\n\nSkills:\n- HTML, CSS, JavaScript\n- React\n- Responsive & Accessible UI\n\nContact: nain@example.com`;
+      const blob = new Blob([cv], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Nain_CV.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // simple contact form handler (no backend) - copies message to clipboard and shows success
+    async function sendMessage(e){
+      e.preventDefault();
+      const data = {
+        name:document.getElementById('name').value,
+        email:document.getElementById('email').value,
+        message:document.getElementById('message').value,
+        date:new Date().toISOString()
+      };
+      try{
+        // copy to clipboard as a lightweight "send" behaviour
+        await navigator.clipboard.writeText(JSON.stringify(data, null, 2));
+        alert('Message copied to clipboard. Paste it into your email client to send or save it.');
+        e.target.reset();
+      }catch(err){
+        alert('Could not copy automatically. Please manually copy:\n'+JSON.stringify(data));
+      }
+    }
+
+    // smooth scrolling for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const target = a.getAttribute('href');
+        if(target.length>1){
+          e.preventDefault();
+          document.querySelector(target).scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    })
+  </script>
+</body>
+</html>
